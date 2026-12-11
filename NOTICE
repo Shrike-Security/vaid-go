@@ -1,0 +1,11 @@
+vaid-go
+Copyright 2026 Shrike Security Inc.
+
+Licensed under the Apache License, Version 2.0.
+
+This verifier is an independent implementation of the VAID specification
+published by Solara Associates Ltd at https://github.com/solara-associates/vaid
+(Apache License 2.0). The conformance vectors under testdata/vectors/ and the
+sample key map testdata/vectors/kernel-keys.json are copied verbatim from that
+repository at commit abafcd9 and remain under their original licence and
+copyright. No code from that repository is included here.

@@ -1,0 +1,212 @@
+{
+  "_comment": "Chain-presentation conformance vector (v1), per ADR-0003 §3. ADDITIVE: it introduces no new signed field and no new encoding rule inside signed bytes. `mint_v1.json` and `mint_pop_v1.json` are untouched and are NOT re-frozen by this vector's existence. Each entry of `chain` is an ordinary v3 VAID document, UNSIGNED (`kernel_signature` empty); a conforming implementation MUST reproduce each `digest_sha256_hex` by nulling `kernel_signature`, canonicalizing per JCS (RFC 8785) and SHA-256, and MUST reproduce each `signature_hex` from the kernel seed. What this vector pins BEYOND mint_v1 is the walk: presented with these three documents (the leaf plus the two ancestors as a detached bundle), a conforming verifier MUST assemble exactly `expected.assembled_lineage` — ORDERED ROOT FIRST, LEAF LAST — and MUST reach `expected.verification`. Authority narrows strictly at every hop in BOTH dimensions (scope by prefix extension, capabilities by removal), and `tenant_id` and `trust_domain` are constant across the chain, because cross-tenant delegation is denied at mint. Revocation is NOT consulted by chain verification and is not represented here. EXPIRY NOW IS: since vaid#79, a chain with a lapsed ancestor is `expired` and a child outliving its parent is `not_attenuated`. This vector is a positive control for that rule — all three documents share one expiry, so containment holds with equality — and it is asserted at `expected.verification_instant`, without which the verdict below would be false. The negative cases live in `chain_expiry_v1.json`. `trust_domain` is `vaid.example`, RESERVED BY DESIGN: this vector publishes its own kernel private seed, so anyone can sign documents under it — a real trust domain here would be a published forgery generator for that deployment. RFC 2606 reserves `.example`. Any drift is a break. SELF-CONSISTENT within this repo only (Decision B) — NOT conformant against the closed VAID format.",
+  "chain": [
+    {
+      "_role": "root",
+      "digest_sha256_hex": "ecc359270f8a42b9f373e8ce9850cc1fad1d7b1187927b8df11310874ab24cc0",
+      "document": {
+        "agent_class": "orchestrator",
+        "agent_id": "c0000000-0000-0000-0000-000000000001",
+        "capability_set": [
+          "read",
+          "write"
+        ],
+        "expires_at": "2026-06-05T12:00:00Z",
+        "issued_at": "2026-06-04T12:00:00Z",
+        "kernel_key_thumbprint": "urn:ietf:params:oauth:jwk-thumbprint:sha-256:1IG2tMH7J2wbJZnOf8LJzQitKf7LMvoAElsuDMVM54Y",
+        "kernel_signature": [],
+        "lineage_hash": "c023e6dc001e16b3d4bfad86c65b3d16db0abf656051035595775ca322e56258",
+        "parent_vaid": null,
+        "public_key_der": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "scope_boundary": [
+          {
+            "kind": "prefix",
+            "value": "data.aifactory"
+          }
+        ],
+        "sig_version": 4,
+        "tenant_id": "aifactory",
+        "trust_domain": "vaid.example",
+        "vaid_id": "c0000000-0000-0000-0000-000000000001",
+        "version": "1.0.0"
+      },
+      "signature_hex": "5b766b3dc6699c098443314fb8d4cc299ff4f82dfe5065965599ca4493a6603515ea328f54c0b4e43ba355961c2fbe8ab959f174a5ddb16415ed3727bce5a600"
+    },
+    {
+      "_role": "intermediate",
+      "digest_sha256_hex": "ddcf2e6ad9555bdeaf756a6594b40db6795201305f754e3a041a8fab1adbc597",
+      "document": {
+        "agent_class": "planner",
+        "agent_id": "c0000000-0000-0000-0000-000000000002",
+        "capability_set": [
+          "read"
+        ],
+        "expires_at": "2026-06-05T12:00:00Z",
+        "issued_at": "2026-06-04T12:00:00Z",
+        "kernel_key_thumbprint": "urn:ietf:params:oauth:jwk-thumbprint:sha-256:1IG2tMH7J2wbJZnOf8LJzQitKf7LMvoAElsuDMVM54Y",
+        "kernel_signature": [],
+        "lineage_hash": "699df9c3324f3f6d72cc04818e16a633bddb5494590dba65aca0b185e3438fe2",
+        "parent_vaid": "c0000000-0000-0000-0000-000000000001",
+        "public_key_der": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "scope_boundary": [
+          {
+            "kind": "prefix",
+            "value": "data.aifactory.sub"
+          }
+        ],
+        "sig_version": 4,
+        "tenant_id": "aifactory",
+        "trust_domain": "vaid.example",
+        "vaid_id": "c0000000-0000-0000-0000-000000000002",
+        "version": "1.0.0"
+      },
+      "signature_hex": "d6634e7e1512a1682dba02c05d4a25c9fd680f3cc398d4b1f6776b0b966f5e5e0f666ebc15a4711dc4eb891d3bd60dd186dd3c10e83e7f0624724c709d1cf602"
+    },
+    {
+      "_role": "leaf",
+      "digest_sha256_hex": "8eed21332dca28c15be79f55d288bd16d1acdf37230829c078f25b3b05e6b295",
+      "document": {
+        "agent_class": "worker",
+        "agent_id": "c0000000-0000-0000-0000-000000000003",
+        "capability_set": [
+          "read"
+        ],
+        "expires_at": "2026-06-05T12:00:00Z",
+        "issued_at": "2026-06-04T12:00:00Z",
+        "kernel_key_thumbprint": "urn:ietf:params:oauth:jwk-thumbprint:sha-256:1IG2tMH7J2wbJZnOf8LJzQitKf7LMvoAElsuDMVM54Y",
+        "kernel_signature": [],
+        "lineage_hash": "455d3363fba1267dacf8b241b60a8b5f9d27d676ece417e69f3ce25f4f4f7737",
+        "parent_vaid": "c0000000-0000-0000-0000-000000000002",
+        "public_key_der": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "scope_boundary": [
+          {
+            "kind": "prefix",
+            "value": "data.aifactory.sub.task"
+          }
+        ],
+        "sig_version": 4,
+        "tenant_id": "aifactory",
+        "trust_domain": "vaid.example",
+        "vaid_id": "c0000000-0000-0000-0000-000000000003",
+        "version": "1.0.0"
+      },
+      "signature_hex": "1c448260a7edbb55412934ff18926a3e3ad1b6db563286afbed9cae032c556d669ed373e586ae1e450749f487b6b4ce413764013ad677c95735ccf7a8033520c"
+    }
+  ],
+  "digest_sha256_hex": "38b4da7ea3648ab955d1c7b771fbc734c1d7d58526def6c81b103612564ca623",
+  "ed25519": {
+    "_comment": "Deterministic kernel key (same RFC 8032 seed as mint_v1.json and operator_pop_v1.json). EVERY hop is signed by this ONE key: the chain is single-trust-domain, which is what the shipped verifier supports.",
+    "kernel_key_thumbprint": "urn:ietf:params:oauth:jwk-thumbprint:sha-256:1IG2tMH7J2wbJZnOf8LJzQitKf7LMvoAElsuDMVM54Y",
+    "kernel_private_key_seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "kernel_public_key_hex": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8"
+  },
+  "expected": {
+    "_comment": "`assembled_lineage` is the output of assembling the leaf's ancestry against a bundle holding the other two documents: root first, leaf last. `verification` is the verdict of full chain verification — authenticate every document, pin each hop against the signed `parent_vaid`, then check containment at every hop. `verification_instant` is the instant the verdict is asserted AT, and it is normative: a conforming implementation MUST evaluate this chain at exactly this instant, not at its own clock. It was added in the same change that made chain verification refuse a chain with a lapsed ancestor (vaid#79). Before that, the verdict below was asserted against whatever the clock said, and these three documents expired on 2026-06-05 — so from that date on, this vector was pinning ATTENUATED over a chain whose every ancestor was dead, and every implementation passed. The instant is inside `digest_sha256_hex` because it is part of the contract: the verdict does not mean anything without it. No document changed, no signed byte moved, no per-hop digest or signature moved, and `sig_version` is untouched; only the top-level contract digest, which covers this expectation, does.",
+    "assembled_lineage": [
+      "c0000000-0000-0000-0000-000000000001",
+      "c0000000-0000-0000-0000-000000000002",
+      "c0000000-0000-0000-0000-000000000003"
+    ],
+    "verification": "attenuated",
+    "verification_instant": "2026-06-04T18:00:00Z"
+  }
+}
