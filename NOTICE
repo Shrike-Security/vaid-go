@@ -8,4 +8,7 @@ published by Solara Associates Ltd at https://github.com/solara-associates/vaid
 (Apache License 2.0). The conformance vectors under testdata/vectors/ and the
 sample key map testdata/vectors/kernel-keys.json are copied verbatim from that
 repository at commit abafcd9 and remain under their original licence and
-copyright. No code from that repository is included here.
+copyright. The interop vector pack under testdata/interop/conformance-v4/ is
+copied verbatim from that repository at tag conformance-v4 (commit b4a0d0f)
+and likewise remains under its original licence and copyright. No code from
+that repository is included here.

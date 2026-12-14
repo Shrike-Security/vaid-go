@@ -87,8 +87,14 @@ go test ./...
 ```
 
 The suite is the standard's frozen conformance vectors (see `NOTICE` for
-provenance), the RFC 8037 Appendix A.3 thumbprint vector, and this package's
-own tests for `Assess` and request signatures.
+provenance), the RFC 8037 Appendix A.3 thumbprint vector, the VAID interop
+vector pack, and this package's own tests for `Assess` and request signatures.
+
+The interop pack is six scenarios: a valid badge, a one-hop delegation, a
+refused widening, an expired badge, a revoked badge and an incomplete chain.
+It is copied unmodified from the VAID repository at its `conformance-v4` tag
+and checked by hash on every run; see `testdata/interop/conformance-v4/SOURCE.md`.
+A vector that looks wrong is reported to the VAID repository, never edited here.
 
 ## Licence
 
