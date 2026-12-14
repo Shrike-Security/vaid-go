@@ -9,6 +9,10 @@ does not mint.
 
 Status: pre-release. The API may change before v1.
 
+Interop results: the joint VAID / Shrike Security write-up of the six-scenario
+interop test, with the results table, is in
+[docs/VAID-Shrike-interop-writeup.md](docs/VAID-Shrike-interop-writeup.md).
+
 ## What it checks
 
 - A presented document parses strictly (a duplicate member name at any depth
